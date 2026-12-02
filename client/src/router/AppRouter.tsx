@@ -29,6 +29,7 @@ import ProductDetail from "../pages/ProductDetail";
 import GetTheApp from "../pages/GetTheApp"; // BF_WEBSITE_APP_LAUNCH_v1
 import AppDrawRules from "../pages/AppDrawRules"; // BF_WEBSITE_APP_LAUNCH_v1
 import EquipmentTax2026 from "../pages/EquipmentTax2026"; // BF_WEBSITE_EQUIPMENT_TAX_2026_v1
+import LenderCriteria from "../pages/LenderCriteria"; // BF_WEBSITE_LENDER_CRITERIA_v1
 
 export function AppRouter() {
   return (
@@ -61,6 +62,7 @@ export function AppRouter() {
         </Route>
         <Route path="/apply" component={Apply} />
         <Route path="/contact" component={Contact} />
+        <Route path="/lender-criteria" component={LenderCriteria} />
         <Route path="/credit-readiness" component={CreditReadiness} />
         <Route path="/credit-results" component={CreditResults} />
         {/* BF_WEBSITE_ONE_READINESS_v1 - the orphan capital-readiness flow

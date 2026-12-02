@@ -6,5 +6,6 @@ Disallow: /staff-login
 Disallow: /lender-login
 Disallow: /credit-results
 Disallow: /system-status
+Disallow: /lender-criteria
 
 Sitemap: https://www.boreal.financial/sitemap.xml
