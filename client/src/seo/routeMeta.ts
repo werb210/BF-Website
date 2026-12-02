@@ -13,6 +13,7 @@
 // Pure data only: no window, no import.meta, so node scripts can import it.
 import { PRODUCT_CONTENT } from "../data/productContent";
 import { industries } from "../data/industries";
+import { CONSTRUCTION_HUB, CONSTRUCTION_TRADES } from "../data/construction";
 
 export const SITE_ORIGIN = "https://www.boreal.financial";
 export const DEFAULT_OG_IMAGE_PATH = "/images/business-handshake-close-up.jpg";
@@ -106,6 +107,9 @@ function buildEntries(): Record<string, Entry> {
       description: i.description,
     };
   }
+  // BF_WEBSITE_CONSTRUCTION_US_v1
+  entries["/construction"] = { title: CONSTRUCTION_HUB.title, description: CONSTRUCTION_HUB.description };
+  for (const t of CONSTRUCTION_TRADES) entries[`/construction/${t.slug}`] = { title: t.title, description: t.description };
   return entries;
 }
 

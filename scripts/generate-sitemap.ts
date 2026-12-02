@@ -41,7 +41,13 @@ export const ROUTES: string[] = [
   "/industries/agriculture",
   "/industries/energy",
   "/industries/distribution",
-  "/industries/media"
+  "/industries/media",
+  // BF_WEBSITE_CONSTRUCTION_US_v1
+  "/construction",
+  "/construction/general-contractors",
+  "/construction/electrical",
+  "/construction/hvac",
+  "/construction/plumbing"
 ]
 
 export const PRIORITY: Record<string, string> = { "/": "1.0", "/us": "0.9", "/products": "0.9" }
@@ -56,7 +62,7 @@ export function priorityFor(route: string): string {
   ) {
     return "0.8"
   }
-  if (route.startsWith("/industries/") || route === "/compare" || route === "/contact") {
+  if (route.startsWith("/industries/") || route.startsWith("/construction") || route === "/compare" || route === "/contact") {
     return "0.7"
   }
   return "0.6"
