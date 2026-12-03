@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 // BF_WEBSITE_CONSTRUCTION_US_v1 - US construction pages for the SLF contractor campaign.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
@@ -28,5 +29,13 @@ describe("construction pages", () => {
   it("carries the referral code into the apply link", () => {
     assert.equal(withRefParam("https://client.boreal.financial/apply?x=1", "SLF-ab12"), "https://client.boreal.financial/apply?x=1&ref=SLF-ab12");
     assert.equal(withRefParam("https://client.boreal.financial/apply", null), "https://client.boreal.financial/apply");
+  });
+
+  it("ships the construction one-pager and guide the emails attach (BF_WEBSITE_CONSTRUCTION_COLLATERAL_v1)", () => {
+    const page = readFileSync("client/src/pages/Construction.tsx", "utf8");
+    for (const f of ["boreal-construction-financing.pdf", "boreal-contractors-guide-to-financing.pdf"]) {
+      assert.ok(page.includes(`/collateral/${f}`), f);
+      assert.ok(readFileSync(`client/public/collateral/${f}`).subarray(0, 5).toString() === "%PDF-", f);
+    }
   });
 });
