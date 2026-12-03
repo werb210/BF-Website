@@ -12,6 +12,10 @@ import { captureRef, withRefParam } from "@/lib/refCode";
 import NotFound from "./NotFound";
 
 const PHONE_DISPLAY = "+1 (866) 631-8939";
+const COLLATERAL: Array<[string, string, string]> = [
+  ["/collateral/boreal-construction-financing.pdf", "Construction financing at a glance", "One page: what we arrange for contractors and what to have ready."],
+  ["/collateral/boreal-contractors-guide-to-financing.pdf", "A contractor's guide to financing", "Three pages: the cash gap, which product fits which problem, and how it works."],
+];
 const STEPS: Array<[string, string, string]> = [
   ["1", "Apply online", "About five minutes: company details, what the money is for, and six months of bank statements."],
   ["2", "We take it to the right lenders", "We present your file to the US lenders that fund contractors like you. One point of contact, not twenty applications."],
@@ -72,6 +76,17 @@ export default function Construction({ trade: slug }: { trade?: string }) {
         <div className="mt-10 grid gap-6 md:grid-cols-3">{STEPS.map(([n, t, b]) => <div key={t} className="rounded-2xl border border-boreal-line bg-white p-7"><div className="flex h-11 w-11 items-center justify-center rounded-xl bg-boreal-ink font-display font-bold text-white">{n}</div><h3 className="mt-5 font-display text-[22px] font-bold">{t}</h3><p className="mt-2.5 text-[15px] leading-relaxed text-boreal-body">{b}</p></div>)}</div>
         {trade ? <p className="mt-8 max-w-[760px] text-[15px] leading-relaxed text-boreal-body"><b className="text-boreal-ink">Have ready:</b> {trade.haveReady}</p> : null}
       </div></section>
+
+      {/* BF_WEBSITE_CONSTRUCTION_COLLATERAL_v1 - the same one-pager and guide the construction emails attach. */}
+      <section className="mx-auto max-w-[1200px] px-6 pt-16">
+        <h2 className="font-display text-2xl font-bold md:text-[32px]">Take it with you</h2>
+        <div className="mt-6 grid gap-4 md:grid-cols-2">{COLLATERAL.map(([href, t, b]) => (
+          <a key={href} href={href} target="_blank" rel="noopener noreferrer" data-testid="construction-collateral" onClick={() => trackEvent("collateral_download", { where: "construction", file: href, trade: trade?.slug ?? "all" })}
+            className="rounded-2xl border border-boreal-line bg-white p-6 transition hover:border-boreal-gold">
+            <div className="text-xs font-bold uppercase tracking-[0.12em] text-boreal-goldInk">PDF</div>
+            <h3 className="mt-2 font-display text-xl font-bold">{t}</h3><p className="mt-1.5 text-[15px] text-boreal-body">{b}</p>
+          </a>))}</div>
+      </section>
 
       {trade ? (
         <section className="mx-auto max-w-[1200px] px-6 py-12"><p className="text-[15px] text-boreal-body">Other trades: {CONSTRUCTION_TRADES.filter((t) => t.slug !== trade.slug).map((t, i) => <span key={t.slug}>{i ? " · " : ""}<Link href={`/construction/${t.slug}`} className="font-semibold text-boreal-ink underline">{t.label}</Link></span>)}</p></section>
