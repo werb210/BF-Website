@@ -81,7 +81,7 @@ export default function Construction({ trade: slug }: { trade?: string }) {
       <section className="mx-auto max-w-[1200px] px-6 pt-16">
         <h2 className="font-display text-2xl font-bold md:text-[32px]">Take it with you</h2>
         <div className="mt-6 grid gap-4 md:grid-cols-2">{COLLATERAL.map(([href, t, b]) => (
-          <a key={href} href={href} target="_blank" rel="noopener" data-testid="construction-collateral" onClick={() => trackEvent("collateral_download", { where: "construction", file: href, trade: trade?.slug ?? "all" })}
+          <a key={href} href={href} target="_blank" rel="noopener noreferrer" data-testid="construction-collateral" onClick={() => trackEvent("collateral_download", { where: "construction", file: href, trade: trade?.slug ?? "all" })}
             className="rounded-2xl border border-boreal-line bg-white p-6 transition hover:border-boreal-gold">
             <div className="text-xs font-bold uppercase tracking-[0.12em] text-boreal-goldInk">PDF</div>
             <h3 className="mt-2 font-display text-xl font-bold">{t}</h3><p className="mt-1.5 text-[15px] text-boreal-body">{b}</p>
