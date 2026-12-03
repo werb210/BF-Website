@@ -1,6 +1,13 @@
 {
   "routes": [
     {
+      "route": "/collateral/*",
+      "headers": {
+        "Access-Control-Allow-Origin": "https://staff.boreal.financial",
+        "Cache-Control": "public, max-age=3600"
+      }
+    },
+    {
       "route": "/product-comparison",
       "redirect": "/compare",
       "statusCode": 301
