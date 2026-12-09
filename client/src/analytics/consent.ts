@@ -11,6 +11,7 @@
 // Consent Mode is updated to granted, Clarity is loaded, and every callback
 // registered with onAnalyticsConsent() runs once.
 import { consentChoice } from "@/utils/session";
+import { loadLinkedInInsight } from "./linkedinInsight"; // BF_WEBSITE_LINKEDIN_INSIGHT_v1
 
 export const CLARITY_PROJECT_ID = "vjz4kr9hqu";
 
@@ -55,6 +56,7 @@ export function hasAnalyticsConsent(): boolean {
 export function grantAnalyticsConsent(): void {
   granted = true;
   loadClarity();
+  void loadLinkedInInsight(); // BF_WEBSITE_LINKEDIN_INSIGHT_v1 - only after Accept
   waiting.splice(0).forEach(run);
 }
 
